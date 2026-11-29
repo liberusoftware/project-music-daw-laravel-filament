@@ -52,6 +52,22 @@ The trusted `liberusoftware/composer-installer` places it in `/modules/module-ma
 
 - No separate contract type is declared; use the documented provider and capability boundary.
 
+### Failure isolation
+
+By default, the first invalid module stops the boot. A host where one optional module must not take down the rest can opt in:
+
+```php
+// config/modules.php
+'isolate_failures' => true,
+'required' => ['module-manager', 'tenancy'],
+```
+
+A module that fails is then left out, logged and reported by `module:list`, and `module:validate` still fails, so a build stops before a deployment does. A module in `required` cannot be disabled, and if it fails, the boot stops with its name and the reason.
+
+A provider that throws in `register()` is isolated. One that throws in `boot()` is not, because Laravel offers no hook for it.
+
+Hosts should list modules that declare `extra.laravel.providers` under `extra.laravel.dont-discover`, or package discovery registers them whatever this configuration says. `module:validate --strict` fails if any remain.
+
 ### Commands
 
 - `module:features {query?}` lists or searches feature declarations across installed modules.
@@ -59,7 +75,7 @@ The trusted `liberusoftware/composer-installer` places it in `/modules/module-ma
 - `src/Console/ClearModulesCommand.php`
 - `src/Console/ListModulesCommand.php`
 - `src/Console/ModuleStatusCommand.php`
-- `src/Console/ValidateModulesCommand.php`
+- `src/Console/ValidateModulesCommand.php`: `--strict` also fails on modules registered by package discovery
 
 ### Events
 
@@ -67,7 +83,11 @@ The trusted `liberusoftware/composer-installer` places it in `/modules/module-ma
 
 ### Persistence and permissions
 
-- This package owns no database migration.
+- `module_activations` stores administrators' enable and disable choices.
+
+### Feature modules
+
+`ModuleManagement` lists and switches only modules whose manifest declares `"module_type": "feature"`. A manifest without the key, or with `"infrastructure"`, is infrastructure: it is never listed and cannot be switched there. `module:list` and `module:status` still show every module.
 
 Authorization remains the host application's responsibility unless a public authorizer contract is listed above. Consumers should grant only the permissions needed for the exported capabilities and must not couple to internal tables or classes.
 
@@ -96,11 +116,3 @@ Focused issues and tested pull requests are welcome in the [GitHub repository](h
 ## Contributors
 
 Thank you to everyone who helps improve Liberu. [View the contributors graph](https://github.com/liberusoftware/module-module-manager/graphs/contributors).
-
-## Deployment cache recovery in the 1.4 maintenance line
-
-Version 1.4.8 preserves the strict Composer/manifest validation of the 1.4 line. `php artisan module:clear` removes the configured registry cache before normal provider discovery attempts to load it. This permits recovery from malformed serialized data while Laravel configuration caching is enabled. Leading console flags such as `--no-interaction` and `--env=production` are supported.
-
-Normal requests and other commands still reject corrupt registry data. After removal, the application rediscovers installed manifests and performs its usual dependency and version validation. Invalid source manifests still require correction before a healthy boot. Rebuild the deployment registry after correcting configuration, then restart long-lived application/queue workers. Clearing this registry does not clear Laravel's configuration cache or delete domain data.
-
-The maintenance source is synchronized on `music-cache-recovery-1.4`. Run `composer test:coverage` for the enforced 100% package source line-coverage gate.

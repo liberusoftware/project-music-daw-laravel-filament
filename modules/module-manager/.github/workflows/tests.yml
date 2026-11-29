@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main, music-cache-recovery-1.4]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
