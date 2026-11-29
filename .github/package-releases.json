@@ -398,5 +398,29 @@
     "source_signature": "b4bcbdf0cf83f2d46e69c6bcd2e53b0d87874269d006e3be2722d3610c0562d9",
     "source_tree": "114bcdd06d9995291dc451a936dac0fb51539d5a",
     "version": "1.7.0"
+  },
+  "liberusoftware/two-factor-authentication": {
+    "path": "modules/two-factor-authentication",
+    "reference": "b97a779848472c03cb20f3e9ac825ffc1173f798",
+    "repository": "https://github.com/liberusoftware/module-two-factor-authentication",
+    "source_signature": "c889b4e4652a87355ae80d4075d71a00efbe2e94e3ed4a556752cd7b19f3894c",
+    "source_tree": "b98b74a714b5aac312047e16c73b8efbf4d743b9",
+    "version": "1.5.0"
+  },
+  "liberusoftware/users-roles": {
+    "path": "modules/users-roles",
+    "reference": "6040ce61d58f32c5879adf7fd8b90beaead73264",
+    "repository": "https://github.com/liberusoftware/module-users-roles",
+    "source_signature": "366571dec9b73e767638e72f564a9cc52b22918b9108233b9f483936e99f99df",
+    "source_tree": "1895cf869d0122400957288cd8fc2696fb3e9f17",
+    "version": "1.1.1"
+  },
+  "liberusoftware/webhooks": {
+    "path": "modules/webhooks",
+    "reference": "2a2668992a2eb41f4b5f0efdc65078e4c768bea1",
+    "repository": "https://github.com/liberusoftware/module-webhooks",
+    "source_signature": "50b88f92b3a65f14b4d6ba93b37249e297627e9160c528a031d8c1f404065cec",
+    "source_tree": "bb57aab4fb7f8786aa85da20f895235537195aa4",
+    "version": "1.6.0"
   }
 }
