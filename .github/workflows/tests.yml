@@ -121,7 +121,7 @@ jobs:
           php-version: '8.5'
           extensions: intl, mbstring, pdo_sqlite
           coverage: pcov
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - run: npx --yes @redocly/cli@2.15.0 lint openapi/projects.json
@@ -146,7 +146,7 @@ jobs:
           php-version: '8.5'
           extensions: intl, mbstring, pdo_sqlite, zip
           coverage: pcov
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - run: npx --yes @redocly/cli@2.15.0 lint openapi/media.json
@@ -237,7 +237,7 @@ jobs:
           php-version: '8.5'
           extensions: bcmath, gd, intl, mbstring, pdo_sqlite, zip
           coverage: none
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - run: touch "$DB_DATABASE"
