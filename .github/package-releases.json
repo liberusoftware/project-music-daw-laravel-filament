@@ -161,11 +161,11 @@
   },
   "liberusoftware/module-manager": {
     "path": "modules/module-manager",
-    "reference": "faafcf6f7d03fa9de0b2db7323354adfce887eca",
+    "reference": "a9d7ea70e0c01637b03835b9440165e4a4d27e00",
     "repository": "https://github.com/liberusoftware/module-module-manager",
-    "source_signature": "8564cb95eb34318cfc6cecc2f4f4107795974c0a823b8581db3406cfdeeea596",
-    "source_tree": "adb0be4cabe08ae79181f85ae786d40e163c7867",
-    "version": "1.10.3"
+    "source_signature": "113c1b4dee22781d8e4e2c21f07ed99685dc74bc8677e4f9ca65b890b101b9a9",
+    "source_tree": "8bb74b4bf52df2610193205426ebdd649de217d3",
+    "version": "1.10.4"
   },
   "liberusoftware/module-manager-filament": {
     "path": "modules/module-manager-filament",
