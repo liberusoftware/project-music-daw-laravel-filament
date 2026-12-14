@@ -7,6 +7,7 @@ use Liberu\Foundation\ModuleManager\Exceptions\DependencyResolutionFailed;
 use Liberu\Foundation\ModuleManager\Exceptions\InvalidManifest;
 use Liberu\Foundation\ModuleManager\Manifest;
 use Liberu\Foundation\ModuleManager\ModuleDiscovery;
+use Liberu\Foundation\ModuleManager\ModuleManagerServiceProvider;
 use Liberu\Foundation\ModuleManager\ModuleRegistry;
 use Liberu\Foundation\ModuleManager\ModuleValidationGuard;
 use Liberu\Foundation\ModuleManager\ModuleValidator;
@@ -210,7 +211,12 @@ it('clears a damaged deployment cache before resolving the host registry for its
     $this->files->put($path, serialize(new stdClass()));
     config()->set('modules.cache', true);
     config()->set('modules.cache_path', $path);
-    $this->artisan('module:clear')->assertSuccessful();
-
-    expect($this->files->exists($path))->toBeFalse();
+    $arguments = $_SERVER['argv'] ?? [];
+    $_SERVER['argv'] = ['artisan', 'module:clear'];
+    try {
+        (new ModuleManagerServiceProvider($this->app))->register();
+        expect($this->files->exists($path))->toBeFalse();
+    } finally {
+        $_SERVER['argv'] = $arguments;
+    }
 });
