@@ -161,11 +161,11 @@
   },
   "liberusoftware/module-manager": {
     "path": "modules/module-manager",
-    "reference": "8451fdf2eb0764c1d3ae341945a2a8f5592df9af",
+    "reference": "faafcf6f7d03fa9de0b2db7323354adfce887eca",
     "repository": "https://github.com/liberusoftware/module-module-manager",
-    "source_signature": "9d08b1a1b4ad7f565e480949d8c6ce306559bc869a58f6e9811ce6c932ba7447",
-    "source_tree": "04fc55c87085ba4aa398a690475820bd85c21267",
-    "version": "1.10.2"
+    "source_signature": "8564cb95eb34318cfc6cecc2f4f4107795974c0a823b8581db3406cfdeeea596",
+    "source_tree": "adb0be4cabe08ae79181f85ae786d40e163c7867",
+    "version": "1.10.3"
   },
   "liberusoftware/module-manager-filament": {
     "path": "modules/module-manager-filament",
@@ -281,11 +281,11 @@
   },
   "liberusoftware/roles-permissions-filament": {
     "path": "modules/roles-permissions-filament",
-    "reference": "1c025c7efb3e1311cd0bb76432de29f6c6bd2194",
+    "reference": "31c7c3594c03322021a6844ae8c5ade5fd3cc28d",
     "repository": "https://github.com/liberusoftware/module-roles-permissions-filament",
-    "source_signature": "d207a2125ecb9740607a07797721bc9f384025583e7f90e1770f9f63be4cd075",
-    "source_tree": "defd7f37b5184235b06153c19c36636d2d45ce1b",
-    "version": "1.8.3"
+    "source_signature": "24a4d428577f188fb7d1179ea3bed697c3a03db01a71b8cded060bf40899ba4e",
+    "source_tree": "87dbf2c905140c4b66b131c00dbb78cb7f82918b",
+    "version": "1.8.4"
   },
   "liberusoftware/scheduler-queues": {
     "path": "modules/scheduler-queues",
