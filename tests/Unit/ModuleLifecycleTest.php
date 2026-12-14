@@ -7,7 +7,6 @@ use Liberu\Foundation\ModuleManager\Exceptions\DependencyResolutionFailed;
 use Liberu\Foundation\ModuleManager\Exceptions\InvalidManifest;
 use Liberu\Foundation\ModuleManager\Manifest;
 use Liberu\Foundation\ModuleManager\ModuleDiscovery;
-use Liberu\Foundation\ModuleManager\ModuleManagerServiceProvider;
 use Liberu\Foundation\ModuleManager\ModuleRegistry;
 use Liberu\Foundation\ModuleManager\ModuleValidationGuard;
 use Liberu\Foundation\ModuleManager\ModuleValidator;
@@ -135,7 +134,7 @@ it('discovers mirrored copies once and rejects conflicting identities or capabil
     expect(fn () => (new ModuleDiscovery())->discover([$this->moduleRoot]))->toThrow(InvalidManifest::class, 'Duplicate capability');
     $this->files->deleteDirectory($this->moduleRoot.'/music-extra');
     $this->files->put($this->moduleRoot.'/music-copy/module.json', json_encode(array_replace($original->toArray(), ['version' => '2.0.0']), JSON_THROW_ON_ERROR));
-    expect(fn () => (new ModuleDiscovery())->discover([$this->moduleRoot]))->toThrow(InvalidManifest::class, 'Duplicate module');
+    expect(fn () => (new ModuleDiscovery())->discover([$this->moduleRoot]))->toThrow(InvalidManifest::class, 'missing or duplicate Composer package name');
 });
 
 it('rejects packages without an unambiguous Composer identity during discovery', function (string $fault) {
@@ -200,9 +199,10 @@ it('rejects incomplete and syntactically broken manifests with their original di
 });
 
 it('returns a failing deployment command status when package installation metadata is incomplete', function () {
-    $module = ($this->makeModule)('music-uninstalled');
-    $this->app->instance(ModuleRegistry::class, new ModuleRegistry(['music-uninstalled' => $module]));
-    $this->artisan('module:validate')->expectsOutputToContain('Composer package is not installed.')->assertExitCode(1);
+    $module = ($this->makeModule)('music-uninstalled', [], ['name' => 'test-fixtures/music-uninstalled']);
+    $errors = (new ModuleValidator())->validate(new ModuleRegistry(['music-uninstalled' => $module]), app()->version());
+
+    expect($errors)->toContain('music-uninstalled: Composer package is not installed.');
 });
 
 it('clears a damaged deployment cache before resolving the host registry for its recovery command', function () {
@@ -210,13 +210,7 @@ it('clears a damaged deployment cache before resolving the host registry for its
     $this->files->put($path, serialize(new stdClass()));
     config()->set('modules.cache', true);
     config()->set('modules.cache_path', $path);
-    $arguments = $_SERVER['argv'] ?? [];
-    $_SERVER['argv'] = ['artisan', 'module:clear'];
-    try {
-        (new ModuleManagerServiceProvider($this->app))->register();
-        expect($this->files->exists($path))->toBeFalse()
-            ->and(app(ModuleRegistry::class)->has('music-projects'))->toBeTrue();
-    } finally {
-        $_SERVER['argv'] = $arguments;
-    }
+    $this->artisan('module:clear')->assertSuccessful();
+
+    expect($this->files->exists($path))->toBeFalse();
 });

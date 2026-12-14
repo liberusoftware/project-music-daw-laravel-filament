@@ -27,7 +27,7 @@ beforeEach(function () {
     $this->team->users()->attach($this->actor, ['role' => 'editor', 'status' => 'active']);
     $this->actor->forceFill(['current_team_id' => $this->team->id])->save();
     setPermissionsTeamId($this->team->id);
-    $role = Role::create(['name' => 'super_admin', 'guard_name' => 'web', 'team_id' => $this->team->id]);
+    $role = Role::findOrCreate('super_admin', 'web');
     $this->actor->assignRole($role);
     $this->actingAs($this->actor);
     Filament::setCurrentPanel('app');

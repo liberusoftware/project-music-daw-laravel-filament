@@ -91,7 +91,7 @@ it('rechecks revoked direct permissions and role grants without trusting loaded 
 
 it('denies suspended invited expired future or removed memberships even for global administrators', function (string $status, ?int $from, ?int $until) {
     $this->permissions->setPermissionsTeamId($this->otherTeam->id);
-    $this->actor->assignRole(Role::create(['name' => 'super_admin', 'guard_name' => 'web', 'team_id' => $this->otherTeam->id]));
+    $this->actor->assignRole(Role::findOrCreate('super_admin', 'web'));
     expect(Gate::forUser($this->actor)->allows('music.media.read', [$this->workspace, $this->media]))->toBeTrue();
     $this->access->authorize($this->actor, $this->workspace, $this->media, 'upload');
     $this->actor->load('teams');
