@@ -6655,16 +6655,16 @@
         },
         {
             "name": "liberusoftware/module-manager",
-            "version": "1.10.2",
+            "version": "1.10.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-module-manager.git",
-                "reference": "8451fdf2eb0764c1d3ae341945a2a8f5592df9af"
+                "reference": "a9d7ea70e0c01637b03835b9440165e4a4d27e00"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-module-manager/zipball/8451fdf2eb0764c1d3ae341945a2a8f5592df9af",
-                "reference": "8451fdf2eb0764c1d3ae341945a2a8f5592df9af",
+                "url": "https://api.github.com/repos/liberusoftware/module-module-manager/zipball/a9d7ea70e0c01637b03835b9440165e4a4d27e00",
+                "reference": "a9d7ea70e0c01637b03835b9440165e4a4d27e00",
                 "shasum": ""
             },
             "require": {
@@ -6696,9 +6696,9 @@
             "description": "Deterministic manifest discovery and runtime enablement for Liberu modules.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-module-manager/issues",
-                "source": "https://github.com/liberusoftware/module-module-manager/tree/v1.10.2"
+                "source": "https://github.com/liberusoftware/module-module-manager/tree/v1.10.4"
             },
-            "time": "2026-11-22T12:02:29+00:00"
+            "time": "2026-12-14T13:17:10+00:00"
         },
         {
             "name": "liberusoftware/module-manager-filament",
