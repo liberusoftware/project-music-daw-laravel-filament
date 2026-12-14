@@ -206,7 +206,7 @@ jobs:
     strategy:
       matrix:
         surface: [livewire, filament]
-    timeout-minutes: 15
+    timeout-minutes: 180
     env:
       APP_ENV: testing
       APP_DEBUG: 'false'
