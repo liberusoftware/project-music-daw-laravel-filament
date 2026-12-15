@@ -19,7 +19,12 @@ jobs:
           php-version: '8.5'
           extensions: bcmath, gd, intl, mbstring, pdo_sqlite, zip
           coverage: pcov
-      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer install --no-interaction --prefer-dist --no-progress --no-scripts
+      - name: Restore tracked module sources
+        run: |
+          git restore --source=HEAD --worktree -- modules
+          git clean -fd -- modules
+          composer dump-autoload --no-interaction --optimize
       - name: Install real scanner test dependencies
         run: |
           sudo apt-get update
