@@ -6,13 +6,13 @@
 
 [![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/) [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/) [![Filament](https://img.shields.io/badge/Filament-5-FDAE4B)](https://filamentphp.com/) [![Livewire](https://img.shields.io/badge/Livewire-4-FB70A9)](https://livewire.laravel.com/)
 
-[![Codecov](https://codecov.io/gh/liberusoftware/project-music-daw-laravel-filament/branch/main/graph/badge.svg)](https://codecov.io/gh/liberusoftware/project-music-daw-laravel-filament)
+[![Codecov](https://codecov.io/gh/liberusoftware/project-music-daw-laravel-php-filament/branch/main/graph/badge.svg)](https://codecov.io/gh/liberusoftware/project-music-daw-laravel-php-filament)
 
 ## What it is
 
-Liberu Music is the Laravel host skeleton for a proposed modular Digital Audio Workstation for songwriters, musicians, producers, composers and mix engineers. It starts from [Liberu Boilerplate](https://github.com/liberusoftware/project-boilerplate-laravel-filament/tree/95f445a2901f2296959bec24229c6a1d5d5a6815), preserving its application structure and shared foundation modules and themes.
+Liberu Music is the Laravel host skeleton for a proposed modular Digital Audio Workstation for songwriters, musicians, producers, composers and mix engineers. It starts from [Liberu Boilerplate](https://github.com/liberusoftware/project-boilerplate-laravel-php-filament/tree/95f445a2901f2296959bec24229c6a1d5d5a6815), preserving its application structure and shared foundation modules and themes.
 
-**Status: under development.** Projects core, Media Library core and their optional API adapters are installed from `modules/`, with independently tested implementations synchronized to separate repositories. APIs require explicit enablement. Projects provides checkpoint/recovery/import commands and scoped revision polling; Media Library provides conditional metadata, resumable upload intake, queued verification/restoration and waveform jobs. Scoped private downloads, rights manifests, offline pins, protected lifecycle commands and queued ZIP imports/exports are available. Remaining Music packages, production integrations and the complete DAW are unfinished. Experimental Audio Engine graph metadata and project-pinned snapshots are available in a disabled-by-default Core package. Native audio execution and physical recording support remain unimplemented. An optional Projects Livewire workspace supports session/track metadata, checkpointing, recovery and history; automated browser checks pass, while manual accessibility and broader acceptance remain outstanding. See the [delivery roadmap](https://github.com/liberusoftware/project-music-daw-laravel-filament/issues/94) for acceptance tracking.
+**Status: under development.** Projects core, Media Library core and their optional API adapters are installed from `modules/`, with independently tested implementations synchronized to separate repositories. APIs require explicit enablement. Projects provides checkpoint/recovery/import commands and scoped revision polling; Media Library provides conditional metadata, resumable upload intake, queued verification/restoration and waveform jobs. Scoped private downloads, rights manifests, offline pins, protected lifecycle commands and queued ZIP imports/exports are available. Remaining Music packages, production integrations and the complete DAW are unfinished. Experimental Audio Engine graph metadata and project-pinned snapshots are available in a disabled-by-default Core package. Native audio execution and physical recording support remain unimplemented. An optional Projects Livewire workspace supports session/track metadata, checkpointing, recovery and history; automated browser checks pass, while manual accessibility and broader acceptance remain outstanding. See the [delivery roadmap](https://github.com/liberusoftware/project-music-daw-laravel-php-filament/issues/94) for acceptance tracking.
 
 ## Planned product capabilities
 
@@ -58,7 +58,7 @@ The [product scope](https://github.com/liberusoftware/documentation/blob/main/pr
 These commands set up the inherited Laravel foundation only.
 
 ```bash
-git clone https://github.com/liberusoftware/project-music-daw-laravel-filament.git
+git clone https://github.com/liberusoftware/project-music-daw-laravel-php-filament.git
 cd music-daw-laravel
 composer install
 cp .env.example .env
@@ -117,19 +117,19 @@ Implementation starts with architecture decisions and a measured local recording
 
 | Project | Repository | Scope |
 |---|---|---|
-| Accounting | [liberusoftware/accounting-erp-laravel](https://github.com/liberusoftware/project-accounting-erp-laravel-filament) | Ledgers, banking, tax, expenses, close, and reporting |
-| Automation | [liberusoftware/automation-laravel](https://github.com/liberusoftware/project-automation-laravel-filament) | Governed workflows, provider-neutral AI, approvals, and connectors |
-| Billing | [liberusoftware/billing-laravel](https://github.com/liberusoftware/project-billing-laravel-filament) | Billing, subscriptions, payments, invoices, and revenue operations |
-| Boilerplate | [liberusoftware/boilerplate-laravel](https://github.com/liberusoftware/project-boilerplate-laravel-filament) | Modular Laravel foundation and reference implementation |
-| Browser game | [liberusoftware/browser-game-laravel](https://github.com/liberusoftware/project-browser-game-laravel-filament) | Browser-based game platform and domain capabilities |
-| CMS | [liberusoftware/cms-laravel](https://github.com/liberusoftware/project-cms-laravel-filament) | Content, publishing, pages, media, search, and delivery |
-| Control panel | [liberusoftware/control-panel-laravel](https://github.com/liberusoftware/project-control-panel-laravel-filament) | Hosting, infrastructure, DNS, mail, backups, and operations |
-| CRM | [liberusoftware/crm-laravel](https://github.com/liberusoftware/project-crm-laravel-filament) | Customers, leads, opportunities, sales, and service |
-| Ecommerce | [liberusoftware/ecommerce-laravel](https://github.com/liberusoftware/project-ecommerce-laravel-filament) | Catalogues, checkout, orders, fulfilment, and returns |
-| Genealogy | [liberusoftware/genealogy-laravel](https://github.com/liberusoftware/project-genealogy-laravel-filament) | Genealogy records, relationships, sources, and research |
-| Maintenance | [liberusoftware/maintenance-laravel](https://github.com/liberusoftware/project-maintenance-laravel-filament) | Maintenance planning, assets, work orders, and operations |
-| Real estate | [liberusoftware/real-estate-laravel](https://github.com/liberusoftware/project-real-estate-laravel-filament) | Property, listing, tenancy, and transaction workflows |
-| Social network | [liberusoftware/social-network-laravel](https://github.com/liberusoftware/project-social-network-laravel-filament) | Social profiles, groups, content, messaging, and discovery |
+| Accounting | [liberusoftware/accounting-erp-laravel](https://github.com/liberusoftware/project-accounting-erp-laravel-php-filament) | Ledgers, banking, tax, expenses, close, and reporting |
+| Automation | [liberusoftware/automation-laravel](https://github.com/liberusoftware/project-automation-laravel-php-filament) | Governed workflows, provider-neutral AI, approvals, and connectors |
+| Billing | [liberusoftware/billing-laravel](https://github.com/liberusoftware/project-billing-laravel-php-filament) | Billing, subscriptions, payments, invoices, and revenue operations |
+| Boilerplate | [liberusoftware/boilerplate-laravel](https://github.com/liberusoftware/project-boilerplate-laravel-php-filament) | Modular Laravel foundation and reference implementation |
+| Browser game | [liberusoftware/browser-game-laravel](https://github.com/liberusoftware/project-browser-game-laravel-php-filament) | Browser-based game platform and domain capabilities |
+| CMS | [liberusoftware/cms-laravel](https://github.com/liberusoftware/project-cms-laravel-php-filament) | Content, publishing, pages, media, search, and delivery |
+| Control panel | [liberusoftware/control-panel-laravel](https://github.com/liberusoftware/project-control-panel-laravel-php-filament) | Hosting, infrastructure, DNS, mail, backups, and operations |
+| CRM | [liberusoftware/crm-laravel](https://github.com/liberusoftware/project-crm-laravel-php-filament) | Customers, leads, opportunities, sales, and service |
+| Ecommerce | [liberusoftware/ecommerce-laravel](https://github.com/liberusoftware/project-ecommerce-laravel-php-filament) | Catalogues, checkout, orders, fulfilment, and returns |
+| Genealogy | [liberusoftware/genealogy-laravel](https://github.com/liberusoftware/project-genealogy-laravel-php-filament) | Genealogy records, relationships, sources, and research |
+| Maintenance | [liberusoftware/maintenance-laravel](https://github.com/liberusoftware/project-maintenance-laravel-php-filament) | Maintenance planning, assets, work orders, and operations |
+| Real estate | [liberusoftware/real-estate-laravel](https://github.com/liberusoftware/project-real-estate-laravel-php-filament) | Property, listing, tenancy, and transaction workflows |
+| Social network | [liberusoftware/social-network-laravel](https://github.com/liberusoftware/project-social-network-laravel-php-filament) | Social profiles, groups, content, messaging, and discovery |
 
 ## Security
 
@@ -145,7 +145,7 @@ Feedback and contributions are welcome. Report reproducible bugs, propose focuse
 
 ## Contributors
 
-Thank you to everyone who helps improve Liberu. [View the contributors graph](https://github.com/liberusoftware/project-music-daw-laravel-filament/graphs/contributors).
+Thank you to everyone who helps improve Liberu. [View the contributors graph](https://github.com/liberusoftware/project-music-daw-laravel-php-filament/graphs/contributors).
 
 <!-- presentation-family:begin -->
 ## Project family and presentation options
@@ -156,21 +156,21 @@ This repository hosts **Music DAW with Laravel and Filament**. Composition, reco
 
 | Project | Scope |
 | --- | --- |
-| [Boilerplate](https://github.com/liberusoftware/project-boilerplate-laravel-filament) | Shared application foundation and module composition |
-| [Accounting ERP](https://github.com/liberusoftware/project-accounting-erp-laravel-filament) | Ledgers, tax, reporting and finance workflows |
-| [Automation](https://github.com/liberusoftware/project-automation-laravel-filament) | AI gateways, approvals, rules and integrations |
-| [Billing](https://github.com/liberusoftware/project-billing-laravel-filament) | Subscriptions, pricing, payments and provisioning |
-| [Browser Game](https://github.com/liberusoftware/project-browser-game-laravel-filament) | Game worlds, players and community workflows |
-| [CMS](https://github.com/liberusoftware/project-cms-laravel-filament) | Content authoring, publishing and delivery |
-| [Control Panel](https://github.com/liberusoftware/project-control-panel-laravel-filament) | Infrastructure and hosting operations |
-| [CRM](https://github.com/liberusoftware/project-crm-laravel-filament) | Relationships, sales pipelines and customer service |
-| [Ecommerce](https://github.com/liberusoftware/project-ecommerce-laravel-filament) | Catalogs, checkout, orders and fulfillment |
-| [Enterprise SAP](https://github.com/liberusoftware/project-enterprise-sap-laravel-filament) | Enterprise workspace and cross-product orchestration |
-| [Genealogy](https://github.com/liberusoftware/project-genealogy-laravel-filament) | Family trees, research, evidence and collaboration |
-| [Liberu Platform](https://github.com/liberusoftware/project-liberu-official-laravel-filament) | Official sites, staff applications and platform composition |
-| [Maintenance](https://github.com/liberusoftware/project-maintenance-laravel-filament) | Assets, work orders, schedules and field operations |
-| [Real Estate](https://github.com/liberusoftware/project-real-estate-laravel-filament) | Listings, sales, lettings and agency operations |
-| [Social Network](https://github.com/liberusoftware/project-social-network-laravel-filament) | Profiles, feeds, communities and moderation |
+| [Boilerplate](https://github.com/liberusoftware/project-boilerplate-laravel-php-filament) | Shared application foundation and module composition |
+| [Accounting ERP](https://github.com/liberusoftware/project-accounting-erp-laravel-php-filament) | Ledgers, tax, reporting and finance workflows |
+| [Automation](https://github.com/liberusoftware/project-automation-laravel-php-filament) | AI gateways, approvals, rules and integrations |
+| [Billing](https://github.com/liberusoftware/project-billing-laravel-php-filament) | Subscriptions, pricing, payments and provisioning |
+| [Browser Game](https://github.com/liberusoftware/project-browser-game-laravel-php-filament) | Game worlds, players and community workflows |
+| [CMS](https://github.com/liberusoftware/project-cms-laravel-php-filament) | Content authoring, publishing and delivery |
+| [Control Panel](https://github.com/liberusoftware/project-control-panel-laravel-php-filament) | Infrastructure and hosting operations |
+| [CRM](https://github.com/liberusoftware/project-crm-laravel-php-filament) | Relationships, sales pipelines and customer service |
+| [Ecommerce](https://github.com/liberusoftware/project-ecommerce-laravel-php-filament) | Catalogs, checkout, orders and fulfillment |
+| [Enterprise SAP](https://github.com/liberusoftware/project-enterprise-sap-laravel-php-filament) | Enterprise workspace and cross-product orchestration |
+| [Genealogy](https://github.com/liberusoftware/project-genealogy-laravel-php-filament) | Family trees, research, evidence and collaboration |
+| [Liberu Platform](https://github.com/liberusoftware/project-liberu-official-laravel-php-filament) | Official sites, staff applications and platform composition |
+| [Maintenance](https://github.com/liberusoftware/project-maintenance-laravel-php-filament) | Assets, work orders, schedules and field operations |
+| [Real Estate](https://github.com/liberusoftware/project-real-estate-laravel-php-filament) | Listings, sales, lettings and agency operations |
+| [Social Network](https://github.com/liberusoftware/project-social-network-laravel-php-filament) | Profiles, feeds, communities and moderation |
 
 ### Other presentations for Music DAW
 

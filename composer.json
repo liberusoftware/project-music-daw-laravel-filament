@@ -159,9 +159,9 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "homepage": "https://github.com/liberusoftware/project-music-daw-laravel-filament",
+    "homepage": "https://github.com/liberusoftware/project-music-daw-laravel-php-filament",
     "support": {
-        "issues": "https://github.com/liberusoftware/project-music-daw-laravel-filament/issues",
-        "source": "https://github.com/liberusoftware/project-music-daw-laravel-filament"
+        "issues": "https://github.com/liberusoftware/project-music-daw-laravel-php-filament/issues",
+        "source": "https://github.com/liberusoftware/project-music-daw-laravel-php-filament"
     }
 }
